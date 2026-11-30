@@ -10,6 +10,7 @@ bl_dredge_multicore(
   dredge_m.lim = "auto",
   dredge_subset = NULL,
   additional_dredge_arguments = list(),
+  clean_glmmTMB_names = TRUE,
   free_cores = 2
 )
 }

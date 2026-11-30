@@ -13,10 +13,26 @@ bl_get_singular_models_in_dredge(
 \arguments{
 \item{dredge_object}{a dredge object (from MuMIn package)}
 
-\item{AICc_delta}{all models with smaller AICc are considered}
+\item{AICc_delta}{all models with delta <= AICc_delta are considered.
+If NA, all models (up to max_number_of_models) are considered.}
 
-\item{max_number_of_models}{maximum n of models that are considered. If there are more models with AICc smaller than AICc_delta, the n top-ranked models are considered}
+\item{max_number_of_models}{maximum n of models that are considered. If there
+are more models with delta <= AICc_delta, the n top-ranked models are used.}
+}
+\value{
+data.frame with model_name, model_class and is_singular
+(NA = could not be determined)
 }
 \description{
-bl function that shows all models that suffer from singularity in a dredge object.
+bl function that shows all models that suffer from singularity
+in a dredge object. Supports lme4 (merMod), glmmTMB and nlme (lme) models.
+}
+\examples{
+\dontrun{
+options(na.action = "na.fail")
+fm <- glmmTMB::glmmTMB(y ~ x1 + x2 + (1 | g), data = d)
+dr <- MuMIn::dredge(fm)
+bl_get_singular_models_in_dredge(dr, AICc_delta = 4)
+}
+
 }

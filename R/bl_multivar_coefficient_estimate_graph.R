@@ -418,49 +418,6 @@ bl_multivar_coefficient_estimate_graph <- function (model,
 
             # add a title
             ggtitle(plot_title)
-        # multivar_model_grouped_plot <-
-        #     ggplot (data = multivar_models_plotting_table_R,
-        #             mapping = aes(x = x_Estimate, y = y_point_position , xmin = x_2.5, xmax = x_97.5, fill = Data_Frame, shape = Data_Frame)
-        #     ) +
-        #
-        #     # 0-Linie
-        #     geom_vline (xintercept = 0, linetype = 2) +
-        #
-        #     # errorbars
-        #     # errorbars
-        #     geom_errorbarh (height = 0.1) +
-        #
-        #     # points
-        #     geom_point (size = point_size) +
-        #     scale_shape_manual(values = point_shapes) +
-        #     scale_fill_manual (values = point_fill_colors) +
-        #
-        #
-        #     # axis labels
-        #     labs (x = "Coefficient estimate", y = "") +
-        #
-        #     # change y axis to add correct tick labels
-        #     scale_y_continuous(breaks = multivar_models_plotting_table_R$y_tick_label_position,
-        #                        labels = multivar_models_plotting_table_R$y_tick_label) +
-        #
-        #     # change legend title
-        #     labs (fill = "") +
-        #     labs (shape = "") +
-        #
-        #
-        #     # theme
-        #     bl_theme(axis.text.y = element_text(
-        #         family = "Chantilly",
-        #         #hjust = multivar_model_grouped_plotting_R$justification,
-        #         size = 12), # this gives a warning - ignore it (until it might stop working one day?)
-        #         axis.text.x = element_text(size = 12),
-        #         axis.title.x.bottom = element_text(size = 13),
-        #         plot.title = element_text(family = "Chantilly", size = 14),
-        #         aspect.ratio = 1.5
-        #     ) +
-        #
-        #     # add a title
-        #     ggtitle(plot_title)
     }
 
     # export for sigmaplot ####
@@ -662,3 +619,8 @@ generate_df <- function(df, char_vec) {
 
     return(result_df)
 }
+
+
+
+
+

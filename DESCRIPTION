@@ -37,12 +37,15 @@ Imports:
     sf,
     stats,
     stringr,
-    tibble
+    tibble,
+    cli
 Suggests: 
     beepr,
     rlist,
     tidyverse,
-    shiny
+    shiny,
+    nlme, 
+    glmmTMB
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)

@@ -29,6 +29,7 @@ bl_dredge_multicore <- function(global_model,
                                 dredge_m.lim = "auto",
                                 dredge_subset = NULL,
                                 additional_dredge_arguments = list(),
+                                clean_glmmTMB_names = TRUE,
                                 free_cores = 2) {
 
     envir <- parent.frame()
@@ -116,6 +117,55 @@ bl_dredge_multicore <- function(global_model,
     attr(dredge_object, "global.call")  <- getCall(global_model)
     attr(dredge_object, "rank")         <- MuMIn::AICc
     attr(dredge_object, "failed_calls") <- failed_calls
+
+    # --- 6. glmmTMB: "cond(...)"-Präfix entfernen -------------------------
+    if (isTRUE(clean_glmmTMB_names)) {
+        dredge_object <- bl_clean_dredge_names(dredge_object)
+    }
+
+    # --- 7. dredge objekt ausgeben ----------------------------------------
     dredge_object
 }
 
+
+
+
+
+
+# hilfsfunktion zur glättung von glmmTMB-Namen in dredge
+bl_clean_dredge_names <- function(x,
+                                  pattern = "^cond\\((.*)\\)$",
+                                  replacement = "\\1") {
+    # sub() erhält die Attribute des Vektors
+    fix <- function(v) sub(pattern, replacement, v)
+
+    # 1. Spaltennamen der Tabelle
+    new_names <- fix(names(x))
+    if (anyDuplicated(new_names)) {
+        stop("Nach dem Umbenennen gäbe es doppelte Namen: ",
+             paste(unique(new_names[duplicated(new_names)]), collapse = ", "))
+    }
+    names(x) <- new_names
+
+    # 2. column.types (benannter Vektor)
+    ct <- attr(x, "column.types")
+    if (!is.null(ct)) {
+        names(ct) <- fix(names(ct))
+        attr(x, "column.types") <- ct
+    }
+
+    # 3. terms (Zeichenvektor)
+    tm <- attr(x, "terms")
+    if (!is.null(tm)) attr(x, "terms") <- fix(tm)
+
+    # 4. coefTables (Liste von Matrizen, Namen stehen in den Rownames)
+    cts <- attr(x, "coefTables")
+    if (!is.null(cts)) {
+        cts[] <- lapply(cts, function(m) {
+            rownames(m) <- fix(rownames(m))
+            m
+        })
+        attr(x, "coefTables") <- cts
+    }
+    x
+}

@@ -9,25 +9,33 @@ bl_get_best_and_least_R2(dredge_object, AICc_delta = NA)
 \arguments{
 \item{dredge_object}{A dredge object from MuMIn package}
 
-\item{AICc_delta}{numeric. Determines the least model to be considered for R2 calculation (in case of using this with averaged models, should be the same value as "subset = delta < x" in "MuMIn::model.avg").}
+\item{AICc_delta}{numeric. Determines the least model to be considered for R2
+calculation (in case of using this with averaged models, should be the same
+value as "subset = delta < x" in "MuMIn::model.avg").}
+}
+\value{
+data.frame with the R2 range (conditional / marginal, or marginal only
+if conditional R2 is not meaningful or not available)
 }
 \description{
-A function to get marginal and conditional R2 values of the best and least model within a specified AICc values from a dredge selection table (by MuMIn package)
+A function to get marginal and conditional R2 values of the best
+and least model within a specified AICc delta from a dredge selection table
+(by MuMIn package). Supports lme4 (merMod), glmmTMB and nlme (lme) models.
 }
 \examples{
 # load packages
-library (MuMIn)
-library (lme4)
+library(MuMIn)
+library(lme4)
 # calculate global model with all independent variables
-global_model <- lmer (mpg ~ hp + drat + (1|cyl ),
-                      data = mtcars)
+global_model <- lmer(mpg ~ hp + drat + (1 | cyl), data = mtcars)
+
 # set na.action for dredge
-options (na.action = na.fail)
+options(na.action = na.fail)
 
 # perform dredge on global model
 cars_dredge <- dredge(global_model)
 
 # get conditional and marginal R2 value range
-bl_get_best_and_least_R2 (cars_dredge, AICc_delta = 2)
+bl_get_best_and_least_R2(cars_dredge, AICc_delta = 2)
 
 }

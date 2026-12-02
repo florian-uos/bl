@@ -136,36 +136,30 @@ bl_dredge_multicore <- function(global_model,
 bl_clean_dredge_names <- function(x,
                                   pattern = "^cond\\((.*)\\)$",
                                   replacement = "\\1") {
-    # sub() erhält die Attribute des Vektors
     fix <- function(v) sub(pattern, replacement, v)
 
-    # 1. Spaltennamen der Tabelle
-    new_names <- fix(names(x))
+    at <- attributes(x)          # alles sichern (class, row.names, global.call, ...)
+
+    new_names <- fix(at$names)
     if (anyDuplicated(new_names)) {
         stop("Nach dem Umbenennen gäbe es doppelte Namen: ",
              paste(unique(new_names[duplicated(new_names)]), collapse = ", "))
     }
-    names(x) <- new_names
+    at$names <- new_names
 
-    # 2. column.types (benannter Vektor)
-    ct <- attr(x, "column.types")
-    if (!is.null(ct)) {
-        names(ct) <- fix(names(ct))
-        attr(x, "column.types") <- ct
+    if (!is.null(at$column.types)) {
+        names(at$column.types) <- fix(names(at$column.types))
     }
-
-    # 3. terms (Zeichenvektor)
-    tm <- attr(x, "terms")
-    if (!is.null(tm)) attr(x, "terms") <- fix(tm)
-
-    # 4. coefTables (Liste von Matrizen, Namen stehen in den Rownames)
-    cts <- attr(x, "coefTables")
-    if (!is.null(cts)) {
-        cts[] <- lapply(cts, function(m) {
+    if (!is.null(at$terms)) {
+        at$terms <- fix(at$terms)
+    }
+    if (!is.null(at$coefTables)) {
+        at$coefTables[] <- lapply(at$coefTables, function(m) {
             rownames(m) <- fix(rownames(m))
             m
         })
-        attr(x, "coefTables") <- cts
     }
+
+    attributes(x) <- at          # alle Attribute inkl. Klasse unverändert zurück
     x
 }

@@ -8,7 +8,8 @@ bl_save_svg(
   plot = ggplot2::last_plot(),
   file_path = NA,
   width = NA,
-  height = NA
+  height = NA,
+  keep_ratio = FALSE
 )
 }
 \arguments{

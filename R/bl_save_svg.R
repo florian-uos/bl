@@ -19,7 +19,8 @@
 bl_save_svg <- function (plot = ggplot2::last_plot(),
                          file_path = NA,
                          width = NA,
-                         height = NA) {
+                         height = NA,
+                         keep_ratio = FALSE) {
 
     if (is.na(file_path)) {
         stop("Cannot save to .svg if file_path is not set.")
@@ -41,7 +42,8 @@ bl_save_svg <- function (plot = ggplot2::last_plot(),
         return(bl_save_svg_legacy(plot = plot,
                                   file_path = file_path,
                                   width = width,
-                                  height = height))
+                                  height = height,
+                                  keep_ratio = keep_ratio))
     }
 
     # neue Plots: Gesamtgröße aus der gtable
@@ -62,7 +64,8 @@ bl_save_svg_device <- function(plot, file_path, width, height) {
 bl_save_svg_legacy <- function (plot = ggplot2::last_plot(),
                          file_path = NA,
                          width = NA,
-                         height = NA) {
+                         height = NA,
+                         keep_ratio = keep_ratio) {
 
     if (is.na(file_path)) {
         stop("Cannot save to .svg if file_path is not set.")
@@ -76,6 +79,7 @@ bl_save_svg_legacy <- function (plot = ggplot2::last_plot(),
     }
 
     # Fallbacks
+
     if (is.na(width)) {
         if (exists("panel_width")) {
             width <- panel_width
@@ -90,11 +94,15 @@ bl_save_svg_legacy <- function (plot = ggplot2::last_plot(),
         if (exists("panel_height")) {
             height <- panel_height
             message("panel height was set by panel_height")
-        } else {
+        } else if (keep_ratio == F){
             height <- 90 / 25.4
             message("panel height was set to 90 mm")
+        } else if (keep_ratio == T){
+            height <- plot_height_for_width(ordinationsplot, width)
         }
     }
+
+
 
     if (!grepl("\\.svg$", file_path)) {
         file_path <- paste0(file_path, ".svg")
@@ -119,4 +127,27 @@ with_svg_measure_device <- function(expr) {
         if (old > 1) grDevices::dev.set(old)
     }, add = TRUE)
     force(expr)
+}
+
+
+
+plot_height_for_width <- function(p, width_in) {
+    # Seitenverhältnis des Panels (Datenbereich), ratio = 1 durch coord_fixed
+    pp  <- ggplot2::ggplot_build(p)$layout$panel_params[[1]]
+    asp <- diff(pp$y.range) / diff(pp$x.range)
+
+    g <- ggplot2::ggplotGrob(p)
+
+    # Messung auf svg-Device (gleiche Schriftmetrik wie beim Speichern)
+    tmp <- tempfile(fileext = ".svg")
+    grDevices::svg(tmp, width = 7, height = 7)
+    on.exit({ grDevices::dev.off(); unlink(tmp) }, add = TRUE)
+
+    is_null_w <- grid::unitType(g$widths)  == "null"
+    is_null_h <- grid::unitType(g$heights) == "null"
+    fixed_w <- sum(grid::convertWidth(g$widths[!is_null_w],  "in", valueOnly = TRUE))
+    fixed_h <- sum(grid::convertHeight(g$heights[!is_null_h], "in", valueOnly = TRUE))
+
+    panel_w <- width_in - fixed_w
+    panel_w * asp + fixed_h
 }

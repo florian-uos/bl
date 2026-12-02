@@ -2,9 +2,46 @@
 % Please edit documentation in R/bl_multivar_coefficient_estimate_graph.R
 \name{bl_multivar_coefficient_estimate_graph}
 \alias{bl_multivar_coefficient_estimate_graph}
+\alias{bl_multivar_coefficient_estimate_graph_legacy}
 \title{bl_multivar_coefficient_estimate_graph}
 \usage{
 bl_multivar_coefficient_estimate_graph(
+  model,
+  sub_type = "full",
+  varname_replacement = NA,
+  desired_variable_order = NA,
+  sections = NA,
+  section_positions = NA,
+  section_label_extra_offset = 10,
+  plot_in_R = T,
+  point_size = "auto",
+  point_stroke = 0.5,
+  error_cap_mm = 1.2,
+  point_fill_colors = "default",
+  point_shapes = "default",
+  panel_width_mm = 50,
+  y_group_offset = "auto",
+  group_min_gap_mm = 0,
+  variable_gap_mm = 3.5,
+  section_gap_before_mm = 15,
+  section_gap_after_mm = 4,
+  y_white_top_mm = 2,
+  y_white_bottom_mm = 2,
+  label_size_pt = 12,
+  x_breaks = ggplot2::waiver(),
+  x_limits = NULL,
+  plot_title = "",
+  legend_titel = "",
+  export_for_sigmaplot = F,
+  create_sigmaplot_table = T,
+  sigmaplot_layout = list(),
+  path_for_sigmaplot_table = NA,
+  debug = F,
+  legacy = getOption("bl_coef_plot_legacy", FALSE),
+  ...
+)
+
+bl_multivar_coefficient_estimate_graph_legacy(
   model,
   sub_type = "full",
   varname_replacement = NA,
@@ -26,6 +63,7 @@ bl_multivar_coefficient_estimate_graph(
   plot_title = "",
   legend_titel = "",
   export_for_sigmaplot = T,
+  create_sigmaplot_table = T,
   path_for_sigmaplot_table = NA,
   debug = F
 )
@@ -39,13 +77,9 @@ bl_multivar_coefficient_estimate_graph(
 
 \item{desired_variable_order}{a vector of characters. Sets the order of the variables in the plot. Note that if variable names are replaced by setting 'varname_replacement', the 'desired_variable_order' values must match the 'replacement' values.}
 
-\item{y_group_offset}{a number or a vector of numbers of same length as the number of models. if multiple models shall be displayed in one graph, this changes the relative y-offset between these models.}
-
 \item{sections}{a vector of characters (the section names)}
 
 \item{section_positions}{a vector of integers of same length as 'sections'. Sets the position of the section headings (think of the corresponding "rows" in the resulting plot)}
-
-\item{y_section_offset}{a number or a vector of numbers of same length as the number of sections. Determines the relative y-offset of the section headings.}
 
 \item{plot_in_R}{logical. should a R plot be created? Useful at least as a preview}
 
@@ -55,11 +89,17 @@ bl_multivar_coefficient_estimate_graph(
 
 \item{point_shapes}{only for plotting in R. a single number or a vector of numbers defining the point shapes for the different models. Useful numbers are in particular 21 ... 25.}
 
+\item{y_group_offset}{a number or a vector of numbers of same length as the number of models. if multiple models shall be displayed in one graph, this changes the relative y-offset between these models.}
+
 \item{plot_title}{only for plotting in R. A character string defining the title of the plot.}
 
 \item{export_for_sigmaplot}{logical. should a .xlsx table be exported for use with Sigmaplot? Note that if TRUE, 'path_for_sigmaplot_table' must be set.}
 
+\item{create_sigmaplot_table}{logical. should a .xlsx table be exported for use with Sigmaplot? Note that if TRUE, 'path_for_sigmaplot_table' must be set.}
+
 \item{path_for_sigmaplot_table}{a character string. A path to store a table for further use with Sigmaplot.}
+
+\item{y_section_offset}{a number or a vector of numbers of same length as the number of sections. Determines the relative y-offset of the section headings.}
 }
 \description{
 takes one or a list of mutlivariable models and returns a Coefficient estimate point-whiskes plot, both in R and as a table suited for plotting in Sigmaplot.
@@ -76,3 +116,4 @@ bl_multivar_coefficient_estimate_graph(model_list,
                                        plot_title = "grasshopper coefficients")
 
 }
+\keyword{internal}

@@ -230,15 +230,31 @@ bl_draw_plot <- function (plot = ggplot2::last_plot (),
                                          rel_widths = rel_widths)
 
         # panel dimensions
-        # panel dimensions
-        cell_w_mm <- plot_width + plot_distance_x   # Margin (dist/2 je Seite) steckt schon im Plot
+        # # panel dimensions
+        # cell_w_mm <- plot_width + plot_distance_x   # Margin (dist/2 je Seite) steckt schon im Plot
+        #
+        # cell_h_mm <- vapply(seq_along(plot), function(i) {
+        #     needed_height_mm(plot[[i]], cell_w_mm, pr[i])
+        # }, numeric(1))
+        #
+        # panel_height <- (mean(cell_h_mm) * rows) / 25.4
+        # panel_width  <- (cell_w_mm * cols) / 25.4
+        abs_mode <- all(vapply(plot, has_absolute_panel, logical(1)))
 
-        cell_h_mm <- vapply(seq_along(plot), function(i) {
-            needed_height_mm(plot[[i]], cell_w_mm, pr[i])
-        }, numeric(1))
-
-        panel_height <- (mean(cell_h_mm) * rows) / 25.4
-        panel_width  <- (cell_w_mm * cols) / 25.4
+        if (abs_mode) {
+            message("panel size taken from the plot(s) (panel.widths/panel.heights); plot_width and plot_ratio are ignored")
+            sizes <- with_measure_device(vapply(plot, total_size_mm, numeric(2)))   # 2 x n Matrix
+            panel_width  <- max(sizes["w", ]) * cols / 25.4
+            panel_height <- max(sizes["h", ]) * rows / 25.4
+        } else {
+            # bisheriger Weg für Plots ohne absolute Panelgröße
+            cell_w_mm <- plot_width + plot_distance_x
+            cell_h_mm <- vapply(seq_along(plot), function(i) {
+                needed_height_mm(plot[[i]], cell_w_mm, pr[i])
+            }, numeric(1))
+            panel_height <- (mean(cell_h_mm) * rows) / 25.4
+            panel_width  <- (cell_w_mm * cols) / 25.4
+        }
 
         # panel_height <- (plot_width * mean(pr) * rows + plot_distance_y * rows) / 25.4
         # panel_width  <- (plot_width * cols + plot_distance_x * cols) / 25.4
@@ -310,6 +326,28 @@ needed_height_mm <- function(p, cell_width_mm, ratio) {
     panel_h + fixed_h
 }
 
+has_absolute_panel <- function(p) {
+    !is.null(p$theme$panel.widths) && !is.null(p$theme$panel.heights)
+}
+
+# Gesamtgröße (mm) des Plots = Summe aller (dann absoluten) gtable-Breiten/-Höhen
+total_size_mm <- function(p) {
+    g <- ggplot2::ggplotGrob(p)
+    c(w = grid::convertWidth (sum(g$widths),  "mm", valueOnly = TRUE),
+      h = grid::convertHeight(sum(g$heights), "mm", valueOnly = TRUE))
+}
+
+# Messung auf einem windows()-Device (gleiche Schriftmetrik wie beim Zeichnen)
+with_measure_device <- function(expr) {
+    if (.Platform$OS.type != "windows") return(expr)
+    old <- grDevices::dev.cur()
+    grDevices::windows(width = 7, height = 7)
+    on.exit({
+        grDevices::dev.off()
+        if (old > 1) grDevices::dev.set(old)
+    }, add = TRUE)
+    force(expr)
+}
 
 #' Print method for bl_panel objects
 #'

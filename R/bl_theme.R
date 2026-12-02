@@ -50,6 +50,194 @@
 #'        bl_theme(x.margin = 10)                                  # x.margin and y.margin are overwritten by plot_distance_x and plot_distance_y
 #' @export
 
+# bl_theme <- function (aspect.ratio = NA,
+#                        panel.background = "blank",
+#                        lsize = NA,
+#                        #tick.length = 1.5,
+#                        axis.text.color = "black",
+#                        axis.text.size = 14,
+#                        text.size = 18,
+#                        text.font = "ChantillyLH",
+#                        label.text.color = "black",
+#                        x.margin = 5,
+#                        y.margin = 5,
+#                        axis.title.x = NA,
+#                        axis.title.y = NA,
+#                        ...
+#                       ) {
+#
+#     if (panel.background == "blank") {
+#         panel.background <- ggplot2::element_blank()
+#     } else {
+#         panel.background <- panel.background
+#     }
+#
+#
+#      axis.text <- ggplot2::element_text (color = axis.text.color,
+#                                          size = axis.text.size)
+#
+#
+#     if (is.na (aspect.ratio)) {
+#         if (exists("plot_ratio")) {
+#                 aspect.ratio <- plot_ratio
+#                 message ("aspect ratio was set by plot_ratio")
+#             } else {
+#                 aspect.ratio <- 1
+#                 message ("aspect.ratio set to 1")
+#             }
+#     }
+#
+#
+#     if (is.na (lsize)) {
+#         if (exists("line_size")) {
+#             lsize <- line_size
+#             message ("lsize was set by line_size")
+#             } else {
+#             lsize <- 0.5
+#             message ("lsize set to .5")
+#             }
+#         }
+#
+#
+#     if (exists("plot_distance_x")) {
+#             x.margin <- plot_distance_x
+#             message ("x.margin was set by plot_distance_x")
+#         }
+#
+#
+#     if (exists("plot_distance_y")) {
+#         y.margin <- plot_distance_y
+#         message ("y.margin was set by plot_distance_y")
+#     }
+#
+#      if (is.na (axis.title.x)) {
+#          axis.tit.x = element_text(margin = margin(t = 5, r = 0, b = 0, l = 0))
+#      } else {
+#          axis.tit.x = axis.title.x
+#      }
+#
+#      if (is.na (axis.title.y)) {
+#          axis.tit.y = element_text(margin = margin(t = 0, r = 5, b = 0, l = 0))
+#      } else {
+#          axis.tit.y = axis.title.y
+#      }
+#
+#
+#     return (ggplot2::theme (
+#        aspect.ratio = aspect.ratio,
+#        panel.background = panel.background,
+#        panel.border = ggplot2::element_rect (fill = NA,
+#                                         size = lsize),
+#        plot.margin = ggplot2::unit (rep (c(x.margin/2, y.margin/2), 2), "mm"),
+#        axis.ticks = ggplot2::element_line (color = "black",
+#                                        lineend = "round",
+#                                        size = lsize),
+#        #axis.ticks.length = ggplot2::unit (tick.length, "mm"),
+#        axis.text = axis.text,
+#        text = ggplot2::element_text (size=text.size,
+#                                 family=text.font,
+#                                 color = label.text.color),
+#        axis.title.x = axis.tit.x,
+#        axis.title.y = axis.tit.y,
+#        ...
+#        )
+#     )
+# }
+
+# bl_theme <- function (aspect.ratio = NA,
+#                        panel.background = "blank",
+#                        lsize = NA,
+#                        #tick.length = 1.5,
+#                        axis.text.color = "black",
+#                        axis.text.size = 14,
+#                        text.size = 18,
+#                        text.font = "ChantillyLH",
+#                        label.text.color = "black",
+#                        x.margin = 5,
+#                        y.margin = 5,
+#                        axis.title.x = NA,
+#                        axis.title.y = NA,
+#                        ...
+#                       ) {
+#
+#     if (panel.background == "blank") {
+#         panel.background <- ggplot2::element_blank()
+#     } else {
+#         panel.background <- panel.background
+#     }
+#
+#
+#      axis.text <- ggplot2::element_text (color = axis.text.color,
+#                                          size = axis.text.size)
+#
+#
+#     if (is.na (aspect.ratio)) {
+#         if (exists("plot_ratio")) {
+#                 aspect.ratio <- plot_ratio
+#                 message ("aspect ratio was set by plot_ratio")
+#             } else {
+#                 aspect.ratio <- 1
+#                 message ("aspect.ratio set to 1")
+#             }
+#     }
+#
+#
+#     if (is.na (lsize)) {
+#         if (exists("line_size")) {
+#             lsize <- line_size
+#             message ("lsize was set by line_size")
+#             } else {
+#             lsize <- 0.5
+#             message ("lsize set to .5")
+#             }
+#         }
+#
+#
+#     if (exists("plot_distance_x")) {
+#             x.margin <- plot_distance_x
+#             message ("x.margin was set by plot_distance_x")
+#         }
+#
+#
+#     if (exists("plot_distance_y")) {
+#         y.margin <- plot_distance_y
+#         message ("y.margin was set by plot_distance_y")
+#     }
+#
+#      if (is.na (axis.title.x)) {
+#          axis.tit.x = element_text(margin = margin(t = 5, r = 0, b = 0, l = 0))
+#      } else {
+#          axis.tit.x = axis.title.x
+#      }
+#
+#      if (is.na (axis.title.y)) {
+#          axis.tit.y = element_text(margin = margin(t = 0, r = 5, b = 0, l = 0))
+#      } else {
+#          axis.tit.y = axis.title.y
+#      }
+#
+#
+#     return (ggplot2::theme (
+#        aspect.ratio = aspect.ratio,
+#        panel.background = panel.background,
+#        panel.border = ggplot2::element_rect (fill = NA,
+#                                         size = lsize),
+#        plot.margin = ggplot2::unit (rep (c(x.margin/2, y.margin/2), 2), "mm"),
+#        axis.ticks = ggplot2::element_line (color = "black",
+#                                        lineend = "round",
+#                                        size = lsize),
+#        #axis.ticks.length = ggplot2::unit (tick.length, "mm"),
+#        axis.text = axis.text,
+#        text = ggplot2::element_text (size=text.size,
+#                                 family=text.font,
+#                                 color = label.text.color),
+#        axis.title.x = axis.tit.x,
+#        axis.title.y = axis.tit.y,
+#        ...
+#        )
+#     )
+# }
+
 bl_theme <- function (aspect.ratio = NA,
                        panel.background = "blank",
                        lsize = NA,
@@ -77,15 +265,19 @@ bl_theme <- function (aspect.ratio = NA,
                                          size = axis.text.size)
 
 
-    if (is.na (aspect.ratio)) {
-        if (exists("plot_ratio")) {
-                aspect.ratio <- plot_ratio
-                message ("aspect ratio was set by plot_ratio")
-            } else {
-                aspect.ratio <- 1
-                message ("aspect.ratio set to 1")
-            }
-    }
+     # aspect.ratio:
+     #   NA   -> plot_ratio, sonst 1 (Standard)
+     #   NULL -> kein aspect.ratio setzen (z. B. für coord_fixed())
+     #   Zahl -> diese Zahl verwenden
+     if (!is.null(aspect.ratio) && is.na(aspect.ratio)) {
+         if (exists("plot_ratio")) {
+             aspect.ratio <- plot_ratio
+             message("aspect ratio was set by plot_ratio")
+         } else {
+             aspect.ratio <- 1
+             message("aspect.ratio set to 1")
+         }
+     }
 
 
     if (is.na (lsize)) {
@@ -144,7 +336,6 @@ bl_theme <- function (aspect.ratio = NA,
     )
 }
 
-
 #' bl_clean_theme
 #'
 #' @description A ready-to-use standard theme for ggplot2 plots appropriate for most bl graphs.
@@ -164,45 +355,55 @@ bl_theme <- function (aspect.ratio = NA,
 
 #' @export
 
-bl_clean_theme <- function() {
-  # Aufrufen von bl_theme – das Paket "bl" wird über Imports bereitgestellt.
-  ggplot2::theme_set(        # optional: wenn du das Theme sofort setzen willst, entferne das `+` unten
-    bl::bl_theme(
-      plot.title = ggplot2::element_text(family = "Chantilly", size = 14),
-      text.size = 15,
-      legend.position = c(.8, .85),
-      legend.text.align = 0,
-      legend.background = ggplot2::element_rect(fill = "transparent"),
-      legend.key = ggplot2::element_rect(fill = "transparent"),
-      panel.grid.major = ggplot2::element_blank(),
-      panel.grid.minor = ggplot2::element_blank(),
-      plot.background = ggplot2::element_rect(fill = "transparent"),
-      legend.title = ggplot2::element_text(family = "Chantilly", size = 12),
-      legend.text = ggplot2::element_text(family = "Chantilly", size = 12),
-      legend.spacing.y = ggplot2::unit(0.0001, "npc"),
-      legend.spacing.x = ggplot2::unit(.004, "npc")
-    ) +
-    ggplot2::theme(
-      axis.text  = ggplot2::element_text(family = "Chantilly", size = 11),
-      axis.title = ggplot2::element_text(family = "Chantilly", size = 13)
-    )
-  )
-}
+# bl_clean_theme <- function() {
+#   # Aufrufen von bl_theme – das Paket "bl" wird über Imports bereitgestellt.
+#   ggplot2::theme_set(        # optional: wenn du das Theme sofort setzen willst, entferne das `+` unten
+#     bl::bl_theme(
+#       plot.title = ggplot2::element_text(family = "Chantilly", size = 14),
+#       text.size = 15,
+#       legend.position = c(.8, .85),
+#       legend.text.align = 0,
+#       legend.background = ggplot2::element_rect(fill = "transparent"),
+#       legend.key = ggplot2::element_rect(fill = "transparent"),
+#       panel.grid.major = ggplot2::element_blank(),
+#       panel.grid.minor = ggplot2::element_blank(),
+#       plot.background = ggplot2::element_rect(fill = "transparent"),
+#       legend.title = ggplot2::element_text(family = "Chantilly", size = 12),
+#       legend.text = ggplot2::element_text(family = "Chantilly", size = 12),
+#       legend.spacing.y = ggplot2::unit(0.0001, "npc"),
+#       legend.spacing.x = ggplot2::unit(.004, "npc")
+#     ) +
+#     ggplot2::theme(
+#       axis.text  = ggplot2::element_text(family = "Chantilly", size = 11),
+#       axis.title = ggplot2::element_text(family = "Chantilly", size = 13)
+#     )
+#   )
+# }
 
-# bl_clean_theme <- bl_theme ( # should be kept silently in the package and backed up with a new theme
-#                 plot.title = element_text(family = "Chantilly", size = 14),
-#                 text.size = 15,
-#                 legend.position = c(.8, .85),
-#                 legend.text.align = 0,
-#                 legend.background = element_rect(fill="transparent"),
-#                 legend.key = element_rect(fill="transparent"),
-#                 panel.grid.major = element_blank(),
-#                 panel.grid.minor = element_blank(),
-#                 plot.background = element_rect(fill="transparent"),
-#                 legend.title = element_text(family = "Chantilly", size = 12),
-#                 legend.text = element_text(family = "Chantilly", size = 12),
-#                 legend.spacing.y = unit (0.0001, units = "npc"),
-#                 legend.spacing.x = unit (.004, units = "npc")
-#                ) +
-#             theme (axis.text = element_text(family = "Chantilly", size = 11),
-#             axis.title = element_text (family = "Chantilly", size = 13))
+bl_clean_theme <- function(aspect.ratio = NA, set_global = FALSE) {
+
+    th <- bl::bl_theme(
+        aspect.ratio = aspect.ratio,
+        plot.title = ggplot2::element_text(family = "Chantilly", size = 14),
+        text.size = 15,
+        legend.position = c(.8, .85),
+        legend.text.align = 0,
+        legend.background = ggplot2::element_rect(fill = "transparent"),
+        legend.key = ggplot2::element_rect(fill = "transparent"),
+        panel.grid.major = ggplot2::element_blank(),
+        panel.grid.minor = ggplot2::element_blank(),
+        plot.background = ggplot2::element_rect(fill = "transparent"),
+        legend.title = ggplot2::element_text(family = "Chantilly", size = 12),
+        legend.text = ggplot2::element_text(family = "Chantilly", size = 12),
+        legend.spacing.y = ggplot2::unit(0.0001, "npc"),
+        legend.spacing.x = ggplot2::unit(.004, "npc")
+    ) +
+        ggplot2::theme(
+            axis.text  = ggplot2::element_text(family = "Chantilly", size = 11),
+            axis.title = ggplot2::element_text(family = "Chantilly", size = 13)
+        )
+
+    if (set_global) ggplot2::theme_set(th)
+
+    th
+}

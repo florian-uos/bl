@@ -16,9 +16,9 @@ bl_save_svg(
 
 \item{file_path}{The path of the file to be created.}
 
-\item{width}{Width of the svg in inches. Optional. For bl_panel objects the stored width is used. For plots with absolute panel size (panel.widths/panel.heights) the total width is measured from the plot. For other plots, defaults to 90 mm.}
+\item{width}{Width of the svg in inches. Optional. For bl_panel objects the stored width is used. For plots with absolute panel size (panel.widths/panel.heights) the total width is measured from the plot. For other plots, defaults to 90 mm. preferably don't set for plots with absolute panel size.}
 
-\item{height}{Height of the svg in inches. Optional. For bl_panel objects the stored height is used. For plots with absolute panel size the total height is measured. For other plots it is computed from the width and the plot's aspect ratio.}
+\item{height}{Height of the svg in inches. Optional. For bl_panel objects the stored height is used. For plots with absolute panel size the total height is measured. For other plots it is computed from the width and the plot's aspect ratio. preferably don't set for plots with absolute panel size.}
 }
 \description{
 Saves a plot to svg. Can either be the last plot that has been drawn, a plot stored as an object, or the result of bl_draw_plot().

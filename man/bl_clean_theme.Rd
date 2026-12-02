@@ -4,7 +4,7 @@
 \alias{bl_clean_theme}
 \title{bl_clean_theme}
 \usage{
-bl_clean_theme()
+bl_clean_theme(aspect.ratio = NA, set_global = FALSE)
 }
 \description{
 A ready-to-use standard theme for ggplot2 plots appropriate for most bl graphs.

@@ -12,23 +12,24 @@ bl_save_svg(
 )
 }
 \arguments{
-\item{plot}{The plot to be saved. Defaults to the last plot created.}
+\item{plot}{The plot to be saved (ggplot or bl_panel object as returned by bl_draw_plot()). Defaults to the last plot created.}
 
-\item{width}{Width of the Plot Panel to be created. Can be supplied via panel_width. Otherwise, if 'plot' has a panel width argument, this is taken as width. Defaults to 90 mm.}
+\item{file_path}{The path of the file to be created.}
 
-\item{file}{The path of the file to be created.}
+\item{width}{Width of the svg in inches. Optional. For bl_panel objects the stored width is used. For plots with absolute panel size (panel.widths/panel.heights) the total width is measured from the plot. For other plots, defaults to 90 mm.}
 
-\item{heigth}{heigth of the Plot Panel to be created. Can be supplied via panel_height. Defaults to 90 mm.}
+\item{height}{Height of the svg in inches. Optional. For bl_panel objects the stored height is used. For plots with absolute panel size the total height is measured. For other plots it is computed from the width and the plot's aspect ratio.}
 }
 \description{
-Saves a plot with embedded font to svg. Can either be the last plot that has been drawn or any plot stored as an object. See also Cairo::CairoSVG, as bl_save_svg is based on it.
+Saves a plot to svg. Can either be the last plot that has been drawn, a plot stored as an object, or the result of bl_draw_plot().
 }
 \examples{
-library (ggplot2)    ## Required for plotting.
+library (ggplot2)
 
 my_plot <- ggplot (iris, aes (Sepal.Length, Sepal.Width, color = Species)) +
         geom_point () +
         bl_theme ()
 
 bl_save_svg (my_plot, "path/to/drive/plotName")
+bl_save_svg (bl_draw_plot (my_plot, plot_width = 120), "path/to/drive/plotName")
 }

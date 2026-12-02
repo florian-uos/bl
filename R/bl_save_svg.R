@@ -1,21 +1,65 @@
 #' bl Save Svg
 #'
-#' Saves a plot with embedded font to svg. Can either be the last plot that has been drawn or any plot stored as an object. See also Cairo::CairoSVG, as bl_save_svg is based on it.
-#' @param plot The plot to be saved. Defaults to the last plot created.
-#' @param file The path of the file to be created.
-#' @param width Width of the Plot Panel to be created. Can be supplied via panel_width. Otherwise, if 'plot' has a panel width argument, this is taken as width. Defaults to 90 mm.
-#' @param heigth heigth of the Plot Panel to be created. Can be supplied via panel_height. Defaults to 90 mm.
+#' Saves a plot to svg. Can either be the last plot that has been drawn, a plot stored as an object, or the result of bl_draw_plot().
+#'
+#' @param plot The plot to be saved (ggplot or bl_panel object as returned by bl_draw_plot()). Defaults to the last plot created.
+#' @param file_path The path of the file to be created.
+#' @param width Width of the svg in inches. Optional. For bl_panel objects the stored width is used. For plots with absolute panel size (panel.widths/panel.heights) the total width is measured from the plot. For other plots, defaults to 90 mm. preferably don't set for plots with absolute panel size.
+#' @param height Height of the svg in inches. Optional. For bl_panel objects the stored height is used. For plots with absolute panel size the total height is measured. For other plots it is computed from the width and the plot's aspect ratio. preferably don't set for plots with absolute panel size.
 #' @examples
-#' library (ggplot2)    ## Required for plotting.
+#' library (ggplot2)
 #'
 #' my_plot <- ggplot (iris, aes (Sepal.Length, Sepal.Width, color = Species)) +
 #'         geom_point () +
 #'         bl_theme ()
 #'
 #' bl_save_svg (my_plot, "path/to/drive/plotName")
+#' bl_save_svg (bl_draw_plot (my_plot, plot_width = 120), "path/to/drive/plotName")
 #' @export
-
 bl_save_svg <- function (plot = ggplot2::last_plot(),
+                         file_path = NA,
+                         width = NA,
+                         height = NA) {
+
+    if (is.na(file_path)) {
+        stop("Cannot save to .svg if file_path is not set.")
+    }
+    if (!grepl("\\.svg$", file_path)) {
+        file_path <- paste0(file_path, ".svg")
+    }
+
+    # bl_panel: Maße und Plot herausholen, Maße sind bereits korrekt
+    if (inherits(plot, "bl_panel")) {
+        if (is.na(width))  width  <- plot$panel_width
+        if (is.na(height)) height <- plot$panel_height
+        plot <- plot$plot
+        return(bl_save_svg_device(plot, file_path, width, height))
+    }
+
+    # altes Verhalten für Plots ohne absolute Panelgröße
+    if (!has_absolute_panel(plot)) {
+        return(bl_save_svg_legacy(plot = plot,
+                                  file_path = file_path,
+                                  width = width,
+                                  height = height))
+    }
+
+    # neue Plots: Gesamtgröße aus der gtable
+    size <- with_svg_measure_device(total_size_mm(plot))
+    if (is.na(width))  width  <- size[["w"]] / 25.4
+    if (is.na(height)) height <- size[["h"]] / 25.4
+
+    bl_save_svg_device(plot, file_path, width, height)
+}
+
+bl_save_svg_device <- function(plot, file_path, width, height) {
+    grDevices::svg(file = file_path, width = width, height = height)
+    on.exit(grDevices::dev.off(), add = TRUE)
+    print(plot)
+    invisible(file_path)
+}
+
+bl_save_svg_legacy <- function (plot = ggplot2::last_plot(),
                          file_path = NA,
                          width = NA,
                          height = NA) {
@@ -62,52 +106,17 @@ bl_save_svg <- function (plot = ggplot2::last_plot(),
 
     invisible(file_path)
 }
-# bl_save_svg <- function (plot = ggplot2::last_plot(),
-#                           file_path = NA,
-#                           width = NA,
-#                           height = NA
-#                           ) {
-#     if(is.na(file_path)){
-#         stop("Cannot save to .svg if file_path is not set.")
-#     }
-#
-#         if (is.na (width)) {
-#         if (exists("panel_width")) {
-#                 width <- panel_width
-#                 message ("panel width was set by panel_width")
-#             } else if (length (plot  $ panel_width) == 1){
-#                 width <- plot $ panel_width
-#                 message ("panel width was set by plot extent")
-#             } else {
-#                 width <- 90/25.4
-#                 message ("panel width was set to 90 mm")
-#         }
-#         }
-#
-#
-#         if (is.na (height)) {
-#             if (exists("panel_height")) {
-#                 height <- panel_height
-#                 message ("panel height was set by panel_height")
-#             } else if (length (plot  $ panel_height) == 1){
-#                 height <- plot $ panel_height
-#                 message ("panel height was set by plot extent")
-#             } else {
-#                 height <- 90/25.4
-#                 message ("panel height was set to 90 mm")
-#             }
-#         }
-#
-#
-#     if (isFALSE (grepl (".svg", file_path))) {
-#         file_path <- paste0 (file_path, ".svg")
-#     }
-#
-#
-#     grDevices::svg (file = file_path,
-#             width = width, height = height)
-#     print (plot)
-#     dev.off()
-#   }
 
 
+# führt expr auf einem temporären svg-Device aus (gleiche Schriftmetrik wie beim Speichern)
+with_svg_measure_device <- function(expr) {
+    old <- grDevices::dev.cur()
+    tmp <- tempfile(fileext = ".svg")
+    grDevices::svg(tmp, width = 7, height = 7)
+    on.exit({
+        grDevices::dev.off()
+        unlink(tmp)
+        if (old > 1) grDevices::dev.set(old)
+    }, add = TRUE)
+    force(expr)
+}

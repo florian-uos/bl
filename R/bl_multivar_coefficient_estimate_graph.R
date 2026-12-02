@@ -841,7 +841,7 @@ bl_multivar_coefficient_estimate_graph_legacy <- function (model,
                         y = grid::unit(0, "npc"),
                         hjust = 0,                       # linksbündig
                         gp = grid::gpar(fontfamily = "Chantilly",
-                                        fontsize = label_size_pt,
+                                        fontsize = 12,
                                         fontface = "italic")),
                     xmin = -Inf, xmax = -Inf,
                     ymin = section_data$y_tick_label_position[i],

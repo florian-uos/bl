@@ -4,7 +4,14 @@
 \alias{bl_replace_by_reference}
 \title{bl_replace_by_reference}
 \usage{
-bl_replace_by_reference(input_vector, reference_dataframe, complete = F)
+bl_replace_by_reference(
+  input_vector,
+  reference_dataframe,
+  reference_column = "reference",
+  replacement_column = "replacement",
+  complete = F,
+  debug = F
+)
 }
 \arguments{
 \item{input_vector}{a vector (of e.g. improvised variable names)}

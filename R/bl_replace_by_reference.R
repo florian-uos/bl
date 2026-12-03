@@ -18,14 +18,26 @@
 #' bl_replace_by_reference (squirky_names, a_replacement_dataframe, complete = F)
 #' bl_replace_by_reference (squirky_names, a_replacement_dataframe, complete = T)
 
-bl_replace_by_reference <- function (input_vector, reference_dataframe, complete = F) {
+bl_replace_by_reference <- function (input_vector, reference_dataframe,
+                                     reference_column = "reference", replacement_column = "replacement",
+                                     complete = F,
+                                     debug = F) {
     # check if the reference_dataframe contains the columns "reference" and "replacement"
-    if (!all(c("reference", "replacement") %in% colnames(reference_dataframe))) {
+    if (!all(c(reference_column, replacement_column) %in% colnames(reference_dataframe))) {
        #"reference" %in% colnames(reference_dataframe) & "replacement" %in% colnames(reference_dataframe)) {
-        stop ("reference_dataframe needs to be a data.frame object and contain the columns 'reference' and 'replacement'")
+        stop ("reference_dataframe needs to be a data.frame object and contain the columns specified as 'reference_column' and 'replacement_column' (defaults to 'reference' and 'replacement', respectively)")
     }
-    target_df <- data.frame (reference = input_vector)
-    filter_reference <- dplyr::filter(reference_dataframe, reference %in% target_df$reference)
+
+    reference_frame <- data.frame("reference" = reference_dataframe[[reference_column]],
+                                  "replacement" = reference_dataframe[[replacement_column]])
+
+
+
+    target_df <- data.frame ("reference" = input_vector)
+    filter_reference <- dplyr::filter(reference_frame, reference %in% target_df$reference)
+    if (debug == T){
+        print (filter_reference)
+    }
     output_df <- target_df %>%
         dplyr::left_join(filter_reference, by = "reference")
     if (complete == F) {
